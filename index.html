@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookInn</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<nav>
+    <div class="logo">
+        <h1>LuxStay</h1>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <button id="loginBtn" onclick="handleGoogleLogin()">Login with Google</button>
+    </div>
+</nav>
+
+    <header id="home">
+        <div class="hero">
+            <h1>Find Your Perfect Stay</h1>
+            <p>Discover luxury accommodations at the best prices</p>
+            <div class="search-box">
+                <input type="text" id="location" placeholder="Where do you want to stay?">
+                <input type="date" id="checkIn">
+                <input type="date" id="checkOut">
+                <button onclick="searchHotels()">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="hotels" class="hotels-section">
+        <h2>Featured Hotels</h2>
+        <div class="hotel-grid">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Luxury Hotel 1">
+                <div class="hotel-info">
+                    <h3>Luxury Suite Hotel</h3>
+                    <p class="location">Mumbai, India</p>
+                    <p class="price">Starting from ₹5,999/night</p>
+                <button onclick="location.href='booking.html'" href="booking.html">Book Now</button>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4" alt="Luxury Hotel 2">
+                <div class="hotel-info">
+                    <h3>Royal Palace Hotel</h3>
+                    <p class="location">Delhi, India</p>
+                    <p class="price">Starting from ₹7,999/night</p>
+                <button onclick="location.href='booking.html'"href="booking.html">Book Now</button>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb" alt="Luxury Hotel 3">
+                <div class="hotel-info">
+                    <h3>Seaside Resort</h3>
+                    <p class="location">Goa, India</p>
+                    <p class="price">Starting from ₹8,999/night</p>
+                    <button onclick="location.href='booking.html'"href="booking.html">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Your Stay</h2>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="tel" id="phone" placeholder="Your Phone Number" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="date" id="modalCheckIn" required>
+                <input type="date" id="modalCheckOut" required>
+                <select id="roomType" required>
+                    <option value="">Select Room Type</option>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="suite">Luxury Suite</option>
+                    <option value="presidential">Presidential Suite</option>
+                </select>
+                <button type="submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Phone: +91-8145876023</p>
+                <p>Email: support@luxstay.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#hotels">Hotels</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
